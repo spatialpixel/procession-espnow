@@ -38,7 +38,7 @@ void setup() {
   ESPNOWHelpers::initESPNow();
 
   // Connect this Talker to the Mediator via ESP-NOW
-  procession.connect();
+  procession.setup();
 
   pinMode(2, OUTPUT); // LED pin
   pinMode(4, INPUT);  // Button pin

@@ -29,7 +29,7 @@ void ProcessionMediator::handleNewPeer(const esp_now_recv_info_t *info, const ui
 
   Serial.println("{\"console.info\":\"Registering new peer\"}");
 
-  new_talker->connect();
+  new_talker->setup();
 
   self->registeredPeers.push_back(new_talker);
 }

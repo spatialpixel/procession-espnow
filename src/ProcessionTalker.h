@@ -15,9 +15,9 @@ public:
   ~ProcessionTalker();
 
   /**
-   * @brief Connect this device as a peer via ESP-NOW.
+   * @brief Connect this device as a peer via ESP-NOW. Place in setup().
    */
-  bool connect();
+  bool setup();
 
   /**
    * @brief Method for sending a topic/value message to Procession.
@@ -27,17 +27,27 @@ public:
    * @param topic  String describing the topic being sent sending.
    * @param value  Value associated with the topic.
    */
-  void sendMessage(const String &topic, const String &value, const String &meta = "");
+  void publish(const String &topic, const String &value, const String &meta = "");
 
   /**
-   * #brief called when ESP-NOW messages are received.
+   * @brief called when ESP-NOW messages are received.
    */
   void onReceive(const uint8_t *data, size_t len, bool broadcast);
 
+  /**
+   * @brief To get a value from a given topic.
+   */
+  String subscribe(const String& topic);
+
+  /**
+   * @brief To get the last raw message received from Processsion. Format is "topic=value".
+   */
   String getLastMessageReceived();
 
 private:
   String _receivedMessage;
+  String _receivedTopic;
+  String _receivedValue;
 };
 
 #endif // PROCESSION_ESPNOW_TALKER_H

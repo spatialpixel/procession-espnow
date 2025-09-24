@@ -16,11 +16,12 @@ ProcessionTalker::~ProcessionTalker() {
   remove();
 }
 
-bool ProcessionTalker::connect() {
+bool ProcessionTalker::setup() {
+  // Calls the add() peer method from ESP32_NOW.h.
   return add();
 }
 
-void ProcessionTalker::sendMessage(const String &topic, const String &value, const String &meta) {
+void ProcessionTalker::publish(const String &topic, const String &value, const String &meta) {
   String payload;
   if (meta.length() == 0) {
     payload = "{\"data." + topic + "\":\"" + value + "\"}";
@@ -44,8 +45,22 @@ void ProcessionTalker::onReceive(const uint8_t *data, size_t len, bool broadcast
   _receivedMessage = String(dataReceived.text, textLen);
 
   _receivedMessage.trim();
+
+  bool parseSuccessful = ProcessionUtil::parseTopicValue(_receivedMessage, _receivedTopic, _receivedValue);
+  if (!parseSuccessful) {
+    _receivedTopic = "";
+    _receivedValue = "";
+  }
+}
+
+String ProcessionTalker::subscribe(const String& topic) {
+  if (_receivedTopic == topic) {
+    return _receivedValue;
+  } else {
+    return "";
+  }
 }
 
 String ProcessionTalker::getLastMessageReceived() {
-  return _receivedMessage;
+  return _receivedMessage; // "topic=value"
 }
